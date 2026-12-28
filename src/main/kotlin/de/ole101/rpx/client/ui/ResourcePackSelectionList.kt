@@ -44,7 +44,7 @@ class ResourcePackSelectionList(
 
     @Environment(EnvType.CLIENT)
     inner class Entry(val pack: Pack) : ObjectSelectionList.Entry<Entry>() {
-        override fun extractContent(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovered: Boolean, deltaTicks: Float) {
+        override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
             val textY = contentY + (contentHeight - minecraft.font.lineHeight) / 2
             graphics.text(
                 minecraft.font,
