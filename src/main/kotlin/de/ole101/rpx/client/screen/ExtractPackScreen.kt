@@ -97,8 +97,8 @@ class ExtractPackScreen(private val parent: Screen) : Screen(translatable("rpx.p
                 (uiState.isCompleted || uiState.error != null)
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, deltaTicks)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         val uiState = extractionState.uiState.value
 
         graphics.centeredText(font, title, width / 2, 15, -1)
