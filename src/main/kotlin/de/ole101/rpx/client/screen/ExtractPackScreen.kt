@@ -1,5 +1,6 @@
 package de.ole101.rpx.client.screen
 
+import com.mojang.blaze3d.Blaze3D
 import de.ole101.rpx.client.controller.ExtractionController
 import de.ole101.rpx.client.state.ExtractionState
 import de.ole101.rpx.client.ui.ProgressPanelRenderer
@@ -12,7 +13,6 @@ import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component.translatable
 import net.minecraft.server.packs.repository.Pack
-import net.minecraft.util.Util
 import java.io.File
 import java.nio.file.Files
 
@@ -85,7 +85,7 @@ class ExtractPackScreen(private val parent: Screen) : Screen(translatable("rpx.p
     private fun openExtractionFolder() {
         val dir = extractionController.lastExtractionDir ?: return
         Files.createDirectories(dir.toPath())
-        Util.getPlatform().openFile(dir)
+        Blaze3D.openPath(dir.toPath())
     }
 
     private fun getSelectedPack(): Pack? = selectionList.getSelectedPack()
